@@ -3,170 +3,492 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lenzzz Access - Login</title>
+    <title>Lenzzz Access v2 - Platform Panel Pterodactyl Terpercaya</title>
+    <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/5/56/Logo_PT_Kereta_Api_Indonesia_%28Persero%29_2020.svg">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
     <style>
         :root {
-            --kai-blue: #002e5d;
-            --kai-orange: #ff6600;
-            --dark-bg: #050a14;
+            --kai-orange: #ED6B2C;
+            --kai-blue: #004785;
+            --dark-bg: #0C111A;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --glass-bg: rgba(12, 17, 26, 0.7);
+            --text-white: #FFFFFF;
+            --text-gray: #B0B0B0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Arial', sans-serif;
             background-color: var(--dark-bg);
-            color: white;
-            overflow: hidden; /* Lock scroll sebelum login */
+            color: var(--text-white);
+            overflow-x: hidden;
         }
 
-        /* Hero Background */
-        .hero-bg {
+        /* --- BACKGROUND VIDEO/IMAGE --- */
+        .fullscreen-bg {
             position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background-image: url('https://w0.peakpx.com/wallpaper/407/611/HD-wallpaper-kereta-api-indonesia-cc206.jpg'); /* Gambar CC206 */
+            background-size: cover;
+            background-position: center;
+            filter: blur(2px); /* Sedikit blur biar teks fokus */
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7); /* Overlay gelap */
             z-index: -1;
-            filter: brightness(0.2) blur(5px);
-            object-fit: cover;
         }
 
-        /* Login Modal Overlay */
-        #loginOverlay {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0,0,0,0.85);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--glass-bg);
             backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--kai-orange);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
         }
 
-        .login-box {
-            background: var(--kai-blue);
-            padding: 40px;
-            border-radius: 20px;
-            border-top: 5px solid var(--kai-orange);
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand img {
+            height: 30px;
+        }
+
+        .navbar-brand h1 {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .navbar-brand span.orange { color: var(--kai-orange); }
+
+        .user-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .user-status i {
+            color: #4CAF50; /* Hijau aktif */
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-container {
+            margin-top: 100px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* --- LOGIN SECTION (Awal) --- */
+        #login-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 400px;
+            background: var(--glass-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
             text-align: center;
-            width: 320px;
-            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            animation: fadeInUp 0.5s ease;
         }
 
-        .login-box h2 { margin-bottom: 20px; font-size: 1.5rem; }
-        .login-box span { color: var(--kai-orange); }
+        #login-section img.logo-kai-large {
+            height: 60px;
+            margin-bottom: 20px;
+        }
+
+        #login-section h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--text-white);
+        }
+
+        #login-section p {
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
 
         .btn-google {
-            background: white;
-            color: #444;
+            width: 100%;
+            background-color: white;
+            color: #757575;
             border: none;
             padding: 12px;
-            width: 100%;
-            border-radius: 8px;
-            font-weight: bold;
+            border-radius: 5px;
+            font-weight: 600;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
             cursor: pointer;
+            transition: background 0.3s;
             margin-bottom: 15px;
-            transition: 0.3s;
         }
 
-        .btn-google:hover { background: #eee; transform: scale(1.02); }
+        .btn-google:hover {
+            background-color: #f1f1f1;
+        }
+
+        .btn-google img {
+            height: 20px;
+        }
 
         .btn-guest {
-            color: var(--kai-orange);
-            background: transparent;
-            border: 1px solid var(--kai-orange);
-            padding: 10px;
             width: 100%;
-            border-radius: 8px;
+            background: transparent;
+            color: var(--text-white);
+            border: 1px solid var(--text-gray);
+            padding: 12px;
+            border-radius: 5px;
             cursor: pointer;
-            font-size: 0.8rem;
+            transition: all 0.3s;
         }
 
-        /* Main Content (Hidden initially) */
-        #mainContent { display: none; }
+        .btn-guest:hover {
+            border-color: var(--kai-orange);
+            color: var(--kai-orange);
+        }
 
-        nav {
-            background: var(--kai-blue);
-            padding: 15px 5%;
+        /* --- DASHBOARD SECTION (Sembunyi Awal) --- */
+        #dashboard-section {
+            display: none;
+            width: 100%;
+            max-width: 800px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        /* --- PRICING CARDS --- */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-left: 4px solid transparent;
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            border-left-color: var(--kai-orange);
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100px;
+            width: 200px;
+            height: 100%;
+            background: rgba(237, 107, 44, 0.05);
+            transform: skewX(-30deg);
+            transition: 0.5s;
+        }
+
+        .card:hover::after {
+            right: -50px;
+        }
+
+        .card-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 4px solid var(--kai-orange);
+            margin-bottom: 15px;
         }
 
-        .container { padding: 50px 5%; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
-        
-        .ticket-card {
-            background: rgba(255, 255, 255, 0.05);
-            border-left: 8px solid var(--kai-orange);
-            padding: 20px; width: 280px; border-radius: 10px;
+        .card-class {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--kai-orange);
+            font-weight: 700;
+            background: rgba(237, 107, 44, 0.1);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .card-features {
+            list-style: none;
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .card-features li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-features i {
+            color: var(--kai-orange);
+            font-size: 12px;
+        }
+
+        .card-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-white);
+            margin-bottom: 20px;
         }
 
         .btn-buy {
-            background: var(--kai-orange);
-            color: white; border: none; padding: 10px; width: 100%; border-radius: 5px; cursor: pointer;
+            width: 100%;
+            background-color: var(--kai-orange);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .btn-buy:hover {
+            background-color: #d65a20;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            margin-top: auto;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-gray);
+            background-color: rgba(0, 0, 0, 0.5);
+            width: 100%;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responisve buat HP */
+        @media (max-width: 600px) {
+            .section-title { font-size: 22px; }
+            .navbar-brand h1 { font-size: 18px; }
         }
     </style>
 </head>
 <body>
 
-    <img src="https://images.unsplash.com/photo-1541427468627-a89a96e5c396?q=80&w=2000" class="hero-bg">
+    <div class="fullscreen-bg"></div>
+    <div class="bg-overlay"></div>
 
-    <div id="loginOverlay">
-        <div class="login-box">
-            <h2>LENZZZ<span>ACCESS</span></h2>
-            <p style="font-size: 0.9rem; opacity: 0.8;">Silahkan login untuk memesan panel Pterodactyl</p>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Logo_PT_Kereta_Api_Indonesia_%28Persero%29_2020.svg" alt="Logo KAI">
+            <h1>LENZZZ<span class="orange">ACCESS</span></h1>
+        </div>
+        <div class="user-status" id="user-status-bar">
+            <i class="fas fa-circle-notch fa-spin" style="color: var(--text-gray);"></i>
+            <span>Belum Login</span>
+        </div>
+    </nav>
+
+    <div class="main-container">
+
+        <div id="login-section">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Logo_PT_Kereta_Api_Indonesia_%28Persero%29_2020.svg" alt="Logo KAI" class="logo-kai-large">
+            <h2>Selamat Datang, Masinis!</h2>
+            <p>Silahkan login menggunakan metode di bawah untuk mengakses depo panel Pterodactyl terbaik.</p>
             
-            <button class="btn-google" onclick="handleLogin()">
-                <img src="https://www.gstatic.com/images/branding/product/1x/gsa_512dp.png" width="20">
+            <button class="btn-google" id="btn-login-google">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google">
                 Masuk dengan Google
             </button>
-
-            <button class="btn-guest" onclick="handleLogin()">Masuk sebagai Tamu</button>
             
-            <p style="font-size: 0.7rem; margin-top: 20px; opacity: 0.5;">Property of Lenzzz Masinis AI</p>
+            <button class="btn-guest" id="btn-login-guest">
+                Masuk sebagai Tamu
+            </button>
         </div>
+
+        <div id="dashboard-section">
+            <h2 class="section-title">Pilih Layanan Panel</h2>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-class">Ekonomi V1</span>
+                        <i class="fas fa-server fa-lg text-gray"></i>
+                    </div>
+                    <h3 class="card-title">Depo Gajayana</h3>
+                    <ul class="card-features">
+                        <li><i class="fas fa-microchip"></i> CPU: 50%</li>
+                        <li><i class="fas fa-memory"></i> RAM: 1 GB</li>
+                        <li><i class="fas fa-hdd"></i> Disk: 5 GB</li>
+                        <li><i class="fas fa-globe"></i> Lokasi: Indonesia</li>
+                    </ul>
+                    <p class="card-price">Rp 5.000 <span style="font-size:12px; color:var(--text-gray)">/bulan</span></p>
+                    <button class="btn-buy">Beli Tiket Panel</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-class">Bisnis V2</span>
+                        <i class="fas fa-microchip fa-lg text-gray"></i>
+                    </div>
+                    <h3 class="card-title">Depo Argo Bromo</h3>
+                    <ul class="card-features">
+                        <li><i class="fas fa-microchip"></i> CPU: 100%</li>
+                        <li><i class="fas fa-memory"></i> RAM: 2 GB</li>
+                        <li><i class="fas fa-hdd"></i> Disk: 10 GB</li>
+                        <li><i class="fas fa-globe"></i> Lokasi: Singapore</li>
+                    </ul>
+                    <p class="card-price">Rp 10.000 <span style="font-size:12px; color:var(--text-gray)">/bulan</span></p>
+                    <button class="btn-buy">Beli Tiket Panel</button>
+                </div>
+                
+                <div class="card" style="border-left-color: #FFD700; background: rgba(255, 215, 0, 0.05);">
+                    <div class="card-header">
+                        <span class="card-class" style="color:#FFD700; background: rgba(255, 215, 0, 0.1);">Eksekutif V3</span>
+                        <i class="fas fa-crown fa-lg" style="color:#FFD700;"></i>
+                    </div>
+                    <h3 class="card-title">Depo Taksaka Luxury</h3>
+                    <ul class="card-features">
+                        <li><i class="fas fa-microchip"></i> CPU: 150% (Unmetered)</li>
+                        <li><i class="fas fa-memory"></i> RAM: 4 GB</li>
+                        <li><i class="fas fa-hdd"></i> Disk: 20 GB</li>
+                        <li><i class="fas fa-globe"></i> Lokasi: Indonesia</li>
+                    </ul>
+                    <p class="card-price" style="color:#FFD700;">Rp 15.000 <span style="font-size:12px; color:var(--text-gray)">/bulan</span></p>
+                    <button class="btn-buy" style="background-color:#FFD700; color:#000;">Beli Tiket Panel</button>
+                </div>
+            </div>
+        </div>
+
     </div>
 
-    <div id="mainContent">
-        <nav>
-            <div class="logo" style="font-weight:bold">LENZZZ<span style="color:var(--kai-orange)">ACCESS</span></div>
-            <div id="userLabel" style="font-size: 0.8rem;">Masinis Aktif</div>
-        </nav>
-
-        <div style="text-align:center; margin-top: 50px;">
-            <h1>PILIH LAYANAN PANEL</h1>
-        </div>
-
-        <div class="container">
-            <div class="ticket-card">
-                <h3>EKONOMI V1</h3>
-                <p>RAM 1GB | CPU 50%</p>
-                <div style="font-size: 1.5rem; color: var(--kai-orange); font-weight:bold;">Rp 5.000</div>
-                <button class="btn-buy">BELI SEKARANG</button>
-            </div>
-            <div class="ticket-card">
-                <h3>EKSEKUTIF V2</h3>
-                <p>RAM 4GB | CPU 150%</p>
-                <div style="font-size: 1.5rem; color: var(--kai-orange); font-weight:bold;">Rp 15.000</div>
-                <button class="btn-buy">BELI SEKARANG</button>
-            </div>
-        </div>
-    </div>
+    <footer class="footer">
+        <p>&copy; 2026 Lenzzz Hosting - Property of Lenzzz Masinis AI.</p>
+        <p style="font-size: 10px; margin-top:5px;">This is a fan-made UI concept, not affiliated with PT KAI (Persero).</p>
+    </footer>
 
     <script>
-        function handleLogin() {
-            // Simulasi Login
-            document.getElementById('loginOverlay').style.display = 'none';
-            document.getElementById('mainContent').style.display = 'block';
-            document.body.style.overflow = 'auto';
-            alert('Selamat datang, Masinis! Selamat berbelanja.');
-        }
-    </script>
+        // Ambil elemen HTML
+        const loginSection = document.getElementById('login-section');
+        const dashboardSection = document.getElementById('dashboard-section');
+        const userStatusBar = document.getElementById('user-status-bar');
+        const btnLoginGoogle = document.getElementById('btn-login-google');
+        const btnLoginGuest = document.getElementById('btn-login-guest');
 
+        // Fungsi buat simulasi login
+        function doLogin(method, userName) {
+            // 1. Kasih loading di Navbar
+            userStatusBar.innerHTML = `<i class="fas fa-circle-notch fa-spin" style="color: var(--kai-orange);"></i> <span>Memverifikasi...</span>`;
+            
+            // 2. Sembunyiin login form, kasih animasi loading (opsional)
+            loginSection.style.display = 'none';
+
+            // 3. Simulasi delay (biar kayak beneran nge-cek)
+            setTimeout(() => {
+                // Tampilkan Dashboard
+                dashboardSection.style.display = 'block';
+                
+                // Update Navbar
+                userStatusBar.innerHTML = `
+                    <img src="https://ui-avatars.com/api/?name=${userName}&background=ED6B2C&color=fff&rounded=true" style="height:25px; border: 1px solid #fff;">
+                    <span style="color:var(--text-white); font-weight:600;">${userName}</span>
+                    <i class="fas fa-sign-out-alt" style="color:var(--text-gray); cursor:pointer;" onclick="doLogout()"></i>
+                `;
+            }, 1500); // Delay 1.5 detik
+        }
+        
+        // Fungsi Logout
+        function doLogout() {
+            dashboardSection.style.display = 'none';
+            loginSection.style.display = 'flex';
+            userStatusBar.innerHTML = `<i class="fas fa-circle-notch fa-spin" style="color: var(--text-gray);"></i> <span>Belum Login</span>`;
+        }
+
+        // Event Listener Tombol Login
+        btnLoginGoogle.addEventListener('click', () => {
+            // Simulasi popup login google (langsung masuk)
+            doLogin('Google', 'Masinis_Ganteng'); 
+        });
+
+        btnLoginGuest.addEventListener('click', () => {
+            doLogin('Tamu', 'Penumpang_Gelap');
+        });
+
+        // (Mockup) Payment Gateway belum gw pasang, biar ini ON dulu.
+        const buyButtons = document.querySelectorAll('.btn-buy');
+        buyButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert('Tujuan Anda telah dikonfirmasi. Gerbang Pembayaran (Dana, Gopay, QRIS) sedang disiapkan di stasiun berikutnya!');
+            });
+        });
+
+    </script>
 </body>
 </html>
+
