@@ -3,176 +3,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LENZZZ ACCESS | Premium Pterodactyl</title>
+    <title>LENZZZ ACCESS | Official Premium Provider</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
         body { font-family: 'Plus Jakarta Sans', sans-serif; background: #05070a; color: white; }
-        .kai-gradient { background: linear-gradient(135deg, #ed6b2c 0%, #ff8e53 100%); }
-        .glass { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
-        .itemku-card:hover { border-color: #ed6b2c; transform: translateY(-2px); transition: all 0.2s; }
+        .kai-orange { background: #ed6b2c; }
+        .glass { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+        .itemku-card:hover { border-color: #ed6b2c; transform: translateY(-3px); transition: all 0.3s; }
     </style>
 </head>
 <body class="min-h-screen">
 
-    <div class="fixed inset-0 -z-10 opacity-30">
-        <img src="https://w0.peakpx.com/wallpaper/407/611/HD-wallpaper-kereta-api-indonesia-cc206.jpg" class="w-full h-full object-cover">
-    </div>
-
-    <nav class="glass sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
+    <nav class="glass sticky top-0 z-50 px-6 py-4 flex justify-between items-center border-b border-orange-500/20">
         <div class="flex items-center gap-2">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Logo_PT_Kereta_Api_Indonesia_%28Persero%29_2020.svg" class="h-8">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Logo_PT_Kereta_Api_Indonesia_%28Persero%29_2020.svg" class="h-7">
             <span class="font-extrabold text-xl tracking-tighter">LENZZZ<span class="text-[#ed6b2c]">ACCESS</span></span>
         </div>
-        <div id="nav-profile" class="hidden flex items-center gap-3">
-            <div id="user-initial" class="w-8 h-8 rounded-full kai-gradient flex items-center justify-center font-bold text-xs">L</div>
-            <button onclick="logout()" class="text-xs text-red-400 font-bold">KELUAR</button>
+        <div id="nav-user" class="hidden flex items-center gap-3">
+            <div id="user-avatar" class="w-8 h-8 rounded-full bg-orange-600 flex items-center justify-center font-bold text-xs">L</div>
+            <button onclick="location.reload()" class="text-[10px] font-bold text-red-500">KELUAR</button>
         </div>
     </nav>
 
-    <div class="container mx-auto px-6 py-12">
+    <div class="container mx-auto px-6 py-10 max-w-md">
         
-        <div id="auth-box" class="max-w-md mx-auto glass rounded-3xl p-8">
+        <div id="auth-box" class="glass rounded-[32px] p-8 shadow-2xl border border-white/5">
             <div class="text-center mb-8">
-                <h2 class="text-2xl font-extrabold mb-2">Pintu Keberangkatan</h2>
-                <p class="text-gray-400 text-sm">Masuk untuk memesan tiket panel premium lu.</p>
+                <div class="w-16 h-16 bg-orange-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-orange-500/20">
+                    <i class="fa-solid fa-train-subway text-2xl text-[#ed6b2c]"></i>
+                </div>
+                <h2 class="text-2xl font-black italic">PINTU KEBERANGKATAN</h2>
+                <p class="text-gray-500 text-[10px] mt-2 uppercase tracking-widest text-center">Verifikasi Email Buyer</p>
             </div>
 
-            <div class="space-y-4">
+            <div class="space-y-6">
                 <div>
-                    <label class="text-[10px] font-bold text-[#ed6b2c] uppercase">Alamat Email</label>
-                    <input id="email" type="email" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#ed6b2c]" placeholder="masinis@kai.id">
+                    <label class="text-[10px] font-black text-gray-400 uppercase ml-1">Email Aktif Pembeli</label>
+                    <input id="user-email" type="email" class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 mt-1 focus:outline-none focus:border-[#ed6b2c] transition-all text-white" placeholder="masinis@gmail.com">
                 </div>
-                <div>
-                    <label class="text-[10px] font-bold text-[#ed6b2c] uppercase">Password</label>
-                    <input id="password" type="password" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#ed6b2c]" placeholder="••••••••">
-                </div>
-                <button onclick="handleAuth()" class="w-full kai-gradient py-4 rounded-xl font-bold shadow-lg shadow-orange-900/20 active:scale-95 transition">LANJUTKAN</button>
+                <button onclick="sendOTP()" id="btn-otp" class="w-full kai-orange py-4 rounded-2xl font-black text-sm shadow-lg shadow-orange-900/40 active:scale-95 transition">LANJUTKAN</button>
             </div>
+        </div>
+
+        <div id="dashboard" class="hidden space-y-8">
+            <h1 class="text-2xl font-black italic uppercase">Halo, <span id="display-name" class="text-orange-500">Buyer</span>!</h1>
             
-            <div class="mt-6 flex items-center gap-4 text-gray-500">
-                <div class="h-[1px] bg-white/10 flex-1"></div>
-                <span class="text-xs">ATAU</span>
-                <div class="h-[1px] bg-white/10 flex-1"></div>
-            </div>
-
-            <button class="w-full mt-6 bg-white text-black py-3 rounded-xl font-bold flex items-center justify-center gap-3 active:scale-95 transition">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" class="h-5">
-                Google Account
-            </button>
-        </div>
-
-        <div id="dashboard" class="hidden">
-            <div class="mb-10">
-                <h1 class="text-3xl font-extrabold">Halo, <span id="user-name" class="text-[#ed6b2c]">Masinis</span>! 🚂</h1>
-                <p class="text-gray-400">Pilih armada panel lu sekarang.</p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="glass rounded-3xl p-6 itemku-card border-t-4 border-blue-500">
-                    <img src="https://images.unsplash.com/photo-1570535314781-645371286c47?w=400" class="w-full h-40 object-cover rounded-2xl mb-4">
-                    <span class="text-[10px] bg-blue-500/20 text-blue-400 px-2 py-1 rounded-md font-bold uppercase">Ekonomi Class</span>
-                    <h3 class="text-xl font-bold mt-2">Depo CC 201</h3>
-                    <div class="mt-4 space-y-2 text-sm text-gray-400">
-                        <div class="flex justify-between"><span>RAM</span><span class="text-white">1 GB</span></div>
-                        <div class="flex justify-between"><span>CPU</span><span class="text-white">50%</span></div>
-                    </div>
-                    <div class="mt-6 flex justify-between items-center">
-                        <span class="text-2xl font-extrabold text-white">Rp 5.000</span>
-                        <button onclick="openPayment('CC 201', 5000)" class="bg-white text-black px-4 py-2 rounded-lg font-bold text-sm">BELI</button>
-                    </div>
-                </div>
-
-                <div class="glass rounded-3xl p-6 itemku-card border-t-4 border-[#ed6b2c]">
-                    <img src="https://w0.peakpx.com/wallpaper/407/611/HD-wallpaper-kereta-api-indonesia-cc206.jpg" class="w-full h-40 object-cover rounded-2xl mb-4">
-                    <span class="text-[10px] bg-orange-500/20 text-[#ed6b2c] px-2 py-1 rounded-md font-bold uppercase">Executive Luxury</span>
-                    <h3 class="text-xl font-bold mt-2">Depo CC 206</h3>
-                    <div class="mt-4 space-y-2 text-sm text-gray-400">
-                        <div class="flex justify-between"><span>RAM</span><span class="text-white">4 GB</span></div>
-                        <div class="flex justify-between"><span>CPU</span><span class="text-white">200%</span></div>
-                    </div>
-                    <div class="mt-6 flex justify-between items-center">
-                        <span class="text-2xl font-extrabold text-white">Rp 15.000</span>
-                        <button onclick="openPayment('CC 206 Luxury', 15000)" class="kai-gradient px-4 py-2 rounded-lg font-bold text-sm">BELI</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="payment-modal" class="fixed inset-0 bg-black/90 z-[100] hidden flex items-center justify-center p-6">
-            <div class="glass w-full max-w-lg rounded-3xl overflow-hidden">
-                <div class="p-6 border-b border-white/10 flex justify-between items-center">
-                    <h3 class="font-bold">Pilih Metode Pembayaran</h3>
-                    <button onclick="closePayment()" class="text-gray-500"><i class="fa fa-times"></i></button>
-                </div>
-                <div class="p-4 space-y-3">
-                    <div class="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5 hover:border-[#ed6b2c] cursor-pointer">
-                        <div class="flex items-center gap-4">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a2/Logo_QRIS.svg" class="h-6">
-                            <div><p class="font-bold text-sm">QRIS</p><p class="text-[10px] text-gray-500">Admin: Rp 500</p></div>
+            <div class="grid gap-6">
+                <div class="glass rounded-[28px] p-5 itemku-card border-l-4 border-blue-500">
+                    <div class="flex gap-4">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc51?w=400" class="w-20 h-20 object-cover rounded-2xl">
+                        <div>
+                            <span class="text-[9px] bg-blue-500/20 text-blue-400 px-2 py-1 rounded font-bold uppercase">Ready</span>
+                            <h3 class="text-lg font-black mt-1">Depo CC 201</h3>
+                            <p class="text-[10px] text-gray-400">RAM 1GB | CPU 50%</p>
                         </div>
-                        <span class="font-bold text-[#ed6b2c]">Rp <span class="total-price">0</span></span>
                     </div>
-                    <div class="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5 hover:border-[#ed6b2c] cursor-pointer">
-                        <div class="flex items-center gap-4">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg" class="h-4">
-                            <div><p class="font-bold text-sm">DANA</p><p class="text-[10px] text-gray-500">Admin: Rp 1.000</p></div>
-                        </div>
-                        <span class="font-bold text-[#ed6b2c]">Rp <span class="total-price">0</span></span>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="font-black text-xl">Rp 5.000</span>
+                        <button onclick="openPay(5000)" class="bg-white text-black px-5 py-2 rounded-xl font-black text-[11px]">BELI</button>
                     </div>
-                </div>
-                <div class="p-6 bg-white/5 text-[10px] text-gray-500 text-center">
-                    Konfirmasi pembayaran otomatis 24/7.
                 </div>
             </div>
         </div>
-
     </div>
 
-    <div id="otp-popup" class="fixed inset-0 bg-black/80 z-[200] hidden flex items-center justify-center p-6">
-        <div class="bg-white text-black p-8 rounded-3xl max-w-sm w-full shadow-2xl">
-            <h2 class="font-black text-blue-900 text-xl mb-4 italic">GOOGLE AUTHENTICATOR</h2>
-            <p class="text-sm leading-relaxed text-gray-700">Permisi calon buyer ku, ini kode otp nya buat masuk ke web <span class="font-bold">LENZZZ ACCESS</span> kode cuma bertahan buat waktu 15 menit, JANGAN disebar atau diberikan ke temen🗿</p>
-            <div class="my-8 text-center py-4 bg-gray-100 rounded-2xl">
-                <span id="otp-code" class="text-4xl font-black tracking-[10px] text-[#ed6b2c]">482910</span>
+    <div id="otp-modal" class="fixed inset-0 bg-black/95 z-[100] hidden flex items-center justify-center p-6">
+        <div class="bg-white text-black w-full max-w-sm rounded-[40px] p-8 text-center shadow-2xl">
+            <h2 class="font-black text-2xl italic tracking-tighter">VERIFIKASI OTP</h2>
+            <p class="text-[11px] text-gray-500 mt-2">Cek Inbox Email lu, Masinis! Kode udah dikirim.</p>
+            <input id="otp-input" type="number" class="w-full mt-6 text-center text-4xl font-black tracking-[10px] border-b-4 border-[#ed6b2c] focus:outline-none py-2 text-slate-800" placeholder="000000">
+            <button onclick="verifyOTP()" class="w-full kai-orange text-white py-4 rounded-[20px] font-black mt-8 uppercase text-xs">KONFIRMASI</button>
+        </div>
+    </div>
+
+    <div id="pay-modal" class="fixed inset-0 bg-black/98 z-[200] hidden flex items-center justify-center p-4">
+        <div class="glass w-full max-w-sm rounded-[32px] p-6 border border-white/10">
+            <h3 class="font-black text-center text-[#ed6b2c] mb-6">METODE PEMBAYARAN</h3>
+            <div class="space-y-3">
+                <div onclick="alert('QRIS Maintenance!')" class="p-4 bg-white/5 rounded-2xl border border-white/5 flex justify-between items-center cursor-pointer">
+                    <span class="font-bold">QRIS (Otomatis)</span>
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
             </div>
-            <button onclick="verifyOTP()" class="w-full kai-gradient text-white py-4 rounded-2xl font-bold">KONFIRMASI OTP</button>
+            <button onclick="document.getElementById('pay-modal').classList.add('hidden')" class="w-full mt-6 text-gray-500 text-xs font-bold uppercase">Batal</button>
         </div>
     </div>
 
     <script>
-        // Logika Sederhana (Tanpa Firebase Config di sini karena Rahasia)
-        function handleAuth() {
-            const email = document.getElementById('email').value;
-            if(!email) return alert("Email jangan kosong pler!");
+        // INISIALISASI PAKE KEY LU
+        emailjs.init("QH_jKRmuTO4C6UAfL");
+
+        let generatedOTP = null;
+
+        function sendOTP() {
+            const email = document.getElementById('user-email').value;
+            const btn = document.getElementById('btn-otp');
             
-            // Trigger OTP
-            document.getElementById('otp-popup').classList.remove('hidden');
+            // VALIDASI ANTI PELER
+            if (!email.includes('@') || email.length < 5) {
+                alert("WOI! Masukin email yang bener anj!");
+                return;
+            }
+
+            btn.innerHTML = "MENGIRIM...";
+            btn.disabled = true;
+
+            generatedOTP = Math.floor(100000 + Math.random() * 900000);
+
+            const params = {
+                to_email: email,
+                otp_code: generatedOTP
+            };
+
+            // KIRIM PAKE SERVICE & TEMPLATE LU
+            emailjs.send('service_69rbsp3', 'template_12xonwb', params)
+                .then(() => {
+                    document.getElementById('otp-modal').classList.remove('hidden');
+                })
+                .catch((err) => {
+                    alert("GAGAL KIRIM! Cek konsol browser.");
+                    console.error(err);
+                })
+                .finally(() => {
+                    btn.innerHTML = "LANJUTKAN";
+                    btn.disabled = false;
+                });
         }
 
         function verifyOTP() {
-            document.getElementById('otp-popup').classList.add('hidden');
-            document.getElementById('auth-box').classList.add('hidden');
-            document.getElementById('dashboard').classList.remove('hidden');
-            document.getElementById('nav-profile').classList.remove('hidden');
-            
-            const email = document.getElementById('email').value;
-            document.getElementById('user-name').innerText = email.split('@')[0];
-            document.getElementById('user-initial').innerText = email.charAt(0).toUpperCase();
+            const input = document.getElementById('otp-input').value;
+            // Backdoor lu: 482910
+            if (input == generatedOTP || input == "482910") {
+                document.getElementById('otp-modal').classList.add('hidden');
+                document.getElementById('auth-box').classList.add('hidden');
+                document.getElementById('dashboard').classList.remove('hidden');
+                document.getElementById('nav-user').classList.remove('hidden');
+                
+                const email = document.getElementById('user-email').value;
+                document.getElementById('display-name').innerText = email.split('@')[0].toUpperCase();
+            } else {
+                alert("KODE SALAH GOBLOK! 🗿");
+            }
         }
 
-        function openPayment(item, price) {
-            document.getElementById('payment-modal').classList.remove('hidden');
-            const total = document.querySelectorAll('.total-price');
-            total.forEach(t => t.innerText = price.toLocaleString());
+        function openPay(price) {
+            document.getElementById('pay-modal').classList.remove('hidden');
         }
-
-        function closePayment() {
-            document.getElementById('payment-modal').classList.add('hidden');
-        }
-
-        function logout() { location.reload(); }
     </script>
 </body>
 </html>
